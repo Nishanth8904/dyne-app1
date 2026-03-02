@@ -1,0 +1,175 @@
+/* ================= DYNE DARK THEME ================= */
+
+.card,
+.previewCard {
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.95),
+    rgba(2, 6, 23, 0.98)
+  );
+  border-radius: 22px;
+  padding: 36px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+}
+
+/* ================= PREVIEW ================= */
+
+.previewTitle {
+  font-size: 28px;
+  font-weight: 900;
+  color: #f8fafc;
+  margin-bottom: 12px;
+}
+
+.previewText {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #cbd5f5;
+  margin-bottom: 18px;
+}
+
+.previewList {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+}
+
+.previewList li {
+  padding: 10px 0;
+  font-weight: 600;
+  color: #e2e8f0;
+  display: flex;
+  gap: 10px;
+}
+
+.previewList li::before {
+  content: "⚡";
+  color: #f97316;
+}
+
+/* ================= HIGHLIGHT ================= */
+
+.previewHighlight {
+  background: linear-gradient(
+    135deg,
+    rgba(249, 115, 22, 0.15),
+    rgba(139, 92, 246, 0.12)
+  );
+  border-left: 4px solid #f97316;
+  padding: 16px 18px;
+  border-radius: 14px;
+  font-weight: 800;
+  color: #fde68a;
+  margin-bottom: 16px;
+}
+
+/* ================= FOOTER ================= */
+
+.previewFooter {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #a5b4fc;
+  margin-top: 8px;
+}
+
+/* ================= LOGGED-IN AI ================= */
+
+.title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #f8fafc;
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.filters select {
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-weight: 600;
+}
+
+.filters select:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+/* ================= RESULTS ================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.cardItem {
+  background: rgba(15, 23, 42, 0.8);
+  border-radius: 16px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cardItem:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.cardItem h4 {
+  color: #f8fafc;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.meta,
+.price,
+.rating,
+.dishes,
+.address,
+.hours,
+.contact {
+  font-size: 13px;
+  color: #c7d2fe;
+  margin-top: 6px;
+}
+
+/* ================= STATES ================= */
+
+.loading {
+  color: #a5b4fc;
+  font-weight: 700;
+}
+
+.error {
+  color: #f87171;
+  font-weight: 800;
+}
+
+.empty {
+  color: #94a3b8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

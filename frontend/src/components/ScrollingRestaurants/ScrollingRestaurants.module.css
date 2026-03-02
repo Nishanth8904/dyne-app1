@@ -1,0 +1,347 @@
+@import url("https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&display=swap");
+
+:root {
+  --scroll-font-text: "Open Sans", system-ui, sans-serif;
+  --scroll-light: #ffffff;
+  --scroll-dark: #020617;
+}
+
+/* whole strip */
+.cHotels {
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 0 18px;
+  font-family: var(--scroll-font-text);
+}
+
+/* nice thin scrollbar */
+.cHotels::-webkit-scrollbar {
+  height: 8px;
+}
+
+.cHotels::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cHotels::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 999px;
+}
+
+/* inner flex row like Swiggy cards */
+.cHotelsStrip {
+  display: flex;
+  gap: 16px;
+  padding: 6px 2px 10px;
+}
+
+/* each restaurant card */
+.cHotelsCard {
+  min-width: 290px;
+  max-width: 320px;
+  background: var(--scroll-dark);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.9);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.85);
+  display: flex;
+  flex-direction: column;
+  color: var(--scroll-light);
+}
+
+/* image */
+.cHotelsFigure {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+
+.cHotelsFigure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* content */
+.cHotelsInfo {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cHotelsTitle {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cHotelsSubtitle {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.cHotelsMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+/* hours chip */
+.hoursChip {
+  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: rgba(255,255,255,0.03);
+  color: #cfe7ff;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* open / closed badges */
+.openBadge {
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(34,197,94,0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34,197,94,0.18);
+  font-weight: 700;
+}
+
+.closedBadge {
+  font-size: 0.72rem;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(239,68,68,0.06);
+  color: #f87171;
+  border: 1px solid rgba(239,68,68,0.12);
+  font-weight: 700;
+}
+
+/* small modal header hours */
+.mapHours {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.metaChip {
+  font-size: 0.75rem;
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: #020617;
+  border: 1px solid #1f2937;
+}
+
+.cHotelsExcerpt {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: #e5e7eb;
+}
+
+/* buttons row */
+.actionRow {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.viewBtn,
+.navBtn {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s;
+}
+
+/* Google Maps button – light */
+.viewBtn {
+  background: #f9fafb;
+  color: #020617;
+  border-color: #e5e7eb;
+}
+
+.viewBtn:hover {
+  background: #e5e7eb;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.55);
+}
+
+/* Dyne map button – green */
+.navBtn {
+  background: #22c55e;
+  color: #f9fafb;
+  border-color: #16a34a;
+}
+
+.navBtn:hover {
+  background: #16a34a;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.65);
+}
+
+
+.inlineMap {
+  width: 100%;
+  height: 220px;
+}
+
+/* wrapper around Leaflet map + pill */
+.mapWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* the actual Leaflet map */
+.leafletMap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 0;              /* map stays below the pill */
+}
+
+/* pill with distance + time */
+.routeInfoPill {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
+  z-index: 1000;           /* 🚀 above tiles & markers */
+  pointer-events: none;    /* clicks go through to the map */
+}
+
+.routeDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.9);
+}
+
+/* full-screen modal overlay for Dyne map */
+.mapOverlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 999;
+}
+
+/* modal card */
+.mapModal {
+  width: min(900px, 95vw);
+  height: min(520px, 80vh);
+  background: #020617;
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* header inside modal */
+.mapModalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: radial-gradient(circle at 0 0, #111827, #020617);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+}
+
+.mapTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.mapSubtitle {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+/* close button */
+.mapCloseBtn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.7);
+  background: transparent;
+  color: #e5e7eb;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.mapCloseBtn:hover {
+  background: rgba(15, 23, 42, 0.85);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.7);
+}
+
+/* big map in the modal */
+.fullMap {
+  flex: 1;
+  width: 100%;
+}
+
+/* user marker dot */
+.userMarker .user-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #3b82f6;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.4);
+}
+
+/* Leaflet fixes */
+.cHotels :global(.leaflet-container img),
+.cHotels :global(.leaflet-tile) {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+.cHotels :global(.leaflet-container) {
+  background: #ffffff;
+  color: #111827;
+}
+
+.cHotels :global(.leaflet-control),
+.cHotels :global(.leaflet-control-attribution) {
+  color: #111827 !important;
+}
+
+/* ---------- NEW: menu button ---------- */
+.menuBtn {
+  background: #3b82f6;
+  color: #fff;
+  border: 1px solid rgba(59,130,246,0.9);
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.menuBtn:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(14, 116, 242, 0.25); }
